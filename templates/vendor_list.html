@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .vendor-list-container {
+        font-family: 'Inter', -apple-system, sans-serif;
+        padding: 20px;
+        background-color: var(--bg-gray);
+        min-height: 100vh;
+    }
+
+    .list-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .list-header {
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .list-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--text-dark);
+    }
+
+    .add-vendor-btn {
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: background 0.2s;
+    }
+
+    .add-vendor-btn:hover {
+        background: var(--primary-hover);
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px; /* Ensures data doesn't cramp on small screens */
+    }
+
+    .modern-table th {
+        background: #f8fafc;
+        padding: 14px 24px;
+        text-align: left;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--secondary);
+        border-bottom: 2px solid var(--border);
+    }
+
+    .modern-table td {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+        color: var(--text-dark);
+    }
+
+    .modern-table tr:hover {
+        background-color: #fbfcfe;
+    }
+
+    /* Vendor Name Link */
+    .vendor-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .vendor-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Status Badges */
+    .status-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .status-pending {
+        background: #fff7ed;
+        color: #9a3412;
+        border: 1px solid #fed7aa;
+    }
+
+    .status-cleared {
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+
+    @media (max-width: 600px) {
+        .list-header {
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .add-vendor-btn { width: 100%; text-align: center; }
+    }
+</style>
+
+<div class="vendor-list-container">
+    <div class="list-card">
+        <div class="list-header">
+            <h2>Vendor Directory</h2>
+            <a href="{% url 'add_vendor' %}" class="add-vendor-btn">+ New Vendor</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Total Amount</th>
+                        <th>Total Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vendor in vendors %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'vendor_detail' vendor.id %}" class="vendor-link">
+                                {{ vendor.name }}
+                            </a>
+                        </td>
+                        <td>
+                            <span style="color: var(--secondary);">{{ vendor.category.name }}</span>
+                        </td>
+                        <td style="font-weight: 500;">₹ {{ vendor.total_amount }}</td>
+                        <td style="color: var(--success-text);">₹ {{ vendor.total_paid }}</td>
+                        <td style="font-weight: 700;">
+                            ₹ {{ vendor.balance_amount }}
+                        </td>
+                        <td>
+                            {% if vendor.balance_amount > 0 %}
+                                <span class="status-pill status-pending">Pending</span>
+                            {% else %}
+                                <span class="status-pill status-cleared">Cleared</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--secondary);">
+                            No vendors registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

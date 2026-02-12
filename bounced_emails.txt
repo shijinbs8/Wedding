@@ -1,0 +1,30 @@
+2025-10-30 04:37:16.967908 | Your message wasn't delivered to hcenita@hmsco.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:17.286501 | Unknown | DNS Error: DNS type 'mx' lookup of ahcllc.ae responded with code NXDOMAIN
+2025-10-30 04:37:17.876579 | Unknown | Unknown reason
+2025-10-30 04:37:18.196885 | Unknown | DNS Error: DNS type 'mx' lookup of lihhospital.com responded with code NXDOMAIN
+2025-10-30 04:37:20.921473 | Your message wasn't delivered to fatima@altadawimedical.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:21.223304 | Your message wasn't delivered to hina.rauf@emirateshospital.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:21.820014 | Unknown | DNS Error: DNS type 'mx' lookup of drhe.ae responded with code NXDOMAIN
+2025-10-30 04:37:22.126337 | Unknown | Unknown reason
+2025-10-30 04:37:22.436192 | Your message wasn't delivered to hr@ibnnafees.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:22.739776 | Unknown | DNS Error: DNS type 'mx' lookup of lifehomehealthcare.ae responded with code NXDOMAIN
+2025-10-30 04:37:23.033518 | Your message wasn't delivered to hr@thumbay.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:23.371563 | Your message wasn't delivered to hrco@belhouleuropean.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:23.679891 | Your message wasn't delivered to hrd@alhilalms.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:23.977795 | Your message wasn't delivered to afag.mubarak@gdc-hospital.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:24.807272 | Your message wasn't delivered to Tuba.hijah@emirateshospital.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:25.113139 | Unknown | DNS Error: DNS type 'mx' lookup of centralhospitalsharjacom.com responded with code NXDOMAIN
+2025-10-30 04:37:25.413904 | Your message wasn't delivered to Tecruit2@primesource.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:25.712359 | Unknown | DNS Error: DNS type 'mx' lookup of imcmedical.ae responded with code NXDOMAIN
+2025-10-30 04:37:26.018232 | Your message wasn't delivered to MABHafedh@dha.gov.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:26.781507 | Unknown | DNS Error: DNS type 'mx' lookup of mafrag-hosp.ae responded with code NXDOMAIN
+2025-10-30 04:37:27.217046 | Your message wasn't delivered to Michelle.anne@primehealth.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:28.121283 | Your message wasn't delivered to lensy@altadawimedical.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:28.557172 | Unknown | Unknown reason
+2025-10-30 04:37:28.867493 | Your message wasn't delivered to likhitha.kotian@nmc.ae because the address couldn't be found, or is unable to receive mail. | 550 5.1.1 User Unknown
+2025-10-30 04:37:29.304821 | Your message wasn't delivered to mdrio@hmsco.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:29.740500 | Your message wasn't delivered to Inaam@primehospital.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:30.176650 | Your message wasn't delivered to EMMAALi@dha.gov.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:30.623944 | Your message wasn't delivered to rajashekar.yerra@avivo-group.com because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:31.905928 | Your message wasn't delivered to rhartzenberg@dubailondonclinic.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason
+2025-10-30 04:37:32.354068 | Your message wasn't delivered to sariga@primehospital.ae because the address couldn't be found, or is unable to receive mail. | Unknown reason

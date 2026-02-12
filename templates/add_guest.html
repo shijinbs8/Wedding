@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .guest-mgmt-container {
+        font-family: 'Inter', -apple-system, sans-serif;
+        padding: 20px;
+        background-color: var(--bg-gray);
+    }
+
+    /* Modern Stats Grid */
+    .guest-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .guest-stat-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .guest-stat-box label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--secondary);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .guest-stat-box .count {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+    }
+
+    /* Enhanced Card Styling */
+    .modern-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        margin-bottom: 24px;
+        overflow: hidden;
+    }
+
+    .modern-card-header {
+        background: #fff;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 700;
+        color: var(--text-dark);
+        font-size: 1.1rem;
+    }
+
+    /* Input & Form refinements */
+    .form-control {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Table Improvements */
+    .modern-table {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .modern-table thead th {
+        background: #f8fafc;
+        color: var(--secondary);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-top: none;
+        padding: 14px 20px;
+    }
+
+    .modern-table td {
+        padding: 16px 20px;
+        vertical-align: middle;
+    }
+
+    /* Status Badges */
+    .badge-pill {
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+
+    /* Action Buttons */
+    .btn-toggle {
+        font-weight: 600;
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+        .guest-stats { grid-template-columns: 1fr 1fr; }
+    }
+</style>
+
+<div class="guest-mgmt-container">
+    <h3 class="mb-4" style="font-weight: 800;">Guest Management</h3>
+
+    <div class="guest-stats">
+        <div class="guest-stat-box" style="border-top: 4px solid var(--primary);">
+            <label>Families</label>
+            <div class="count">{{ total_families }}</div>
+        </div>
+        <div class="guest-stat-box" style="border-top: 4px solid var(--text-dark);">
+            <label>Total People</label>
+            <div class="count">{{ total_people }}</div>
+        </div>
+        <div class="guest-stat-box" style="border-top: 4px solid var(--success-text);">
+            <label>Invited</label>
+            <div class="count" style="color: var(--success-text);">{{ invited_people }}</div>
+        </div>
+        <div class="guest-stat-box" style="border-top: 4px solid var(--danger);">
+            <label>Pending</label>
+            <div class="count" style="color: var(--danger);">{{ pending_people }}</div>
+        </div>
+    </div>
+
+    <div class="modern-card">
+        <div class="modern-card-header">Add New Guest / Family</div>
+        <div class="card-body p-4">
+            <form method="POST" class="row g-3 align-items-end">
+                {% csrf_token %}
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Guest Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-muted">Phone</label>
+                    <input type="text" name="phone" class="form-control" placeholder="Optional">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-muted">Side</label>
+                    <select name="side" class="form-control" required>
+                        <option value="">Select Side</option>
+                        <option value="bride">👰 Bride Side</option>
+                        <option value="groom">🤵 Groom Side</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-muted">Total People</label>
+                    <input type="number" name="family_count" class="form-control" value="1" min="1">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm">
+                        + Add Guest
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modern-card">
+        <div class="modern-card-header">Guest List (Latest First)</div>
+        <div class="table-responsive">
+            <table class="table modern-table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Side</th>
+                        <th>Count</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for guest in guests %}
+                    <tr>
+                        <td class="fw-bold">{{ guest.name }}</td>
+                        <td class="text-muted">{{ guest.phone|default:"—" }}</td>
+                        <td>
+                            {% if guest.side == 'bride' %}
+                                <span class="badge bg-light text-primary border">Bride Side</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark border">Groom Side</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="fw-bold">{{ guest.family_count }}</span></td>
+                        <td>
+                            {% if guest.invited %}
+                                <span class="badge-pill bg-success text-white">Invited</span>
+                            {% else %}
+                                <span class="badge-pill bg-danger text-white">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'toggle_invite' guest.id %}" 
+                               class="btn-toggle {% if guest.invited %}btn btn-outline-warning{% else %}btn btn-success{% endif %} btn-sm">
+                                {% if guest.invited %}Cancel{% else %}Invite{% endif %}
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            No guests added yet. Start by adding one above!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .detail-container {
+        font-family: 'Inter', -apple-system, sans-serif;
+        padding: 20px;
+        max-width: 1000px;
+        margin: auto;
+        background-color: var(--bg-gray);
+    }
+
+    /* Hero Section with Glassmorphism touch */
+    .vendor-hero {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        margin-bottom: 24px;
+        position: relative;
+    }
+
+    .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .vendor-hero h2 {
+        margin: 0;
+        color: var(--text-dark);
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .category-tag {
+        display: inline-block;
+        background: #eff6ff;
+        color: var(--primary);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-top: 8px;
+    }
+
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+    }
+
+    .stat-item label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--secondary);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 0.025em;
+    }
+
+    .stat-item span {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        display: block;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+        margin-top: 20px;
+        height: 8px;
+        background: #f1f5f9;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .progress-fill {
+        height: 100%;
+        background: var(--success-text);
+        transition: width 0.5s ease;
+    }
+
+    /* Table Styling */
+    .history-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .card-header {
+        padding: 20px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #fff;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    /* Cleaned up Button */
+    .btn-payment {
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-payment:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+    .modern-table th {
+        background: #f8fafc;
+        padding: 14px 24px;
+        text-align: left;
+        font-size: 0.75rem;
+        color: var(--secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .modern-table td {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mode-badge {
+        background: #f1f5f9;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #475569;
+        text-transform: capitalize;
+    }
+
+    @media (max-width: 600px) {
+        .hero-top { flex-direction: column; }
+        .stats-row { grid-template-columns: 1fr; gap: 16px; }
+        .card-header { flex-direction: column; gap: 16px; align-items: stretch; }
+        .btn-payment { text-align: center; }
+    }
+</style>
+
+<div class="detail-container">
+    
+    <div class="vendor-hero">
+        <div class="hero-top">
+            <div>
+                <h2>{{ vendor.name }}</h2>
+                <span class="category-tag">{{ vendor.category.name }}</span>
+            </div>
+            <a href="{% url 'add_payment' vendor.id %}" class="btn-payment">
+                + New Payment
+            </a>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <label>Total Contract</label>
+                <span>₹ {{ vendor.total_amount }}</span>
+            </div>
+            <div class="stat-item">
+                <label>Total Paid</label>
+                <span style="color: var(--success-text);">₹ {{ total_paid }}</span>
+            </div>
+            <div class="stat-item">
+                <label>Remaining Balance</label>
+                <span style="color: {% if balance > 0 %}var(--danger){% else %}var(--success-text){% endif %};">
+                    ₹ {{ balance }}
+                </span>
+            </div>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-fill" style="width: 70%;"></div>
+        </div>
+    </div>
+
+    <div class="history-card">
+        <div class="card-header">
+            <h3>Transaction History</h3>
+        </div>
+
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td style="color: var(--secondary); font-weight: 500;">
+                            {{ payment.payment_date|date:"d M, Y" }}
+                        </td>
+                        <td style="font-weight: 700; color: var(--text-dark);">
+                            ₹ {{ payment.amount }}
+                        </td>
+                        <td><span class="mode-badge">{{ payment.payment_mode }}</span></td>
+                        <td style="color: var(--secondary); font-size: 0.9rem;">
+                            {{ payment.note|default:"—" }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 60px; color: var(--secondary);">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">🧾</div>
+                            No payments recorded for this vendor.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'vendor_list' %}" style="text-decoration: none; color: var(--secondary); font-weight: 600; display: flex; align-items: center; gap: 8px;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Return to Vendor Directory
+        </a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .payment-container {
+        font-family: 'Inter', -apple-system, sans-serif;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 80vh;
+        background-color: var(--bg-gray);
+    }
+
+    .payment-card {
+        background: white;
+        width: 100%;
+        max-width: 450px;
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .payment-card h2 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        text-align: center;
+    }
+
+    .vendor-subtitle {
+        text-align: center;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 24px;
+        font-size: 0.95rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--secondary);
+        margin-bottom: 8px;
+    }
+
+    /* Standardized Inputs */
+    input[type="number"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        box-sizing: border-box;
+        transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background-color: var(--primary);
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        background-color: var(--primary-hover);
+    }
+
+    .back-btn {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        text-decoration: none;
+        color: var(--secondary);
+        font-size: 0.85rem;
+    }
+
+    .back-btn:hover {
+        color: var(--text-dark);
+    }
+</style>
+
+<div class="payment-container">
+    <div class="payment-card">
+        <h2>Add Payment</h2>
+        <div class="vendor-subtitle">{{ vendor.name }}</div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" step="0.01" name="amount" placeholder="0.00" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Mode</label>
+                <select name="payment_mode">
+                    <option value="cash">💵 Cash</option>
+                    <option value="upi">📱 UPI</option>
+                    <option value="bank">🏦 Bank Transfer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Note / Reference</label>
+                <textarea name="note" placeholder="Transaction ID or purpose..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Save Payment</button>
+        </form>
+
+        <a href="{% url 'vendor_detail' vendor.id %}" class="back-btn">
+            Cancel and go back
+        </a>
+    </div>
+</div>
+
+{% endblock %}

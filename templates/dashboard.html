@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .dashboard-container {
+        font-family: 'Inter', -apple-system, sans-serif;
+        padding: 16px;
+        background-color: var(--bg-gray);
+        color: #1e293b;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 24px 0 12px 0;
+        color: #475569;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Stats Grid System */
+    .stats-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+        .stats-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .guest-stats-grid {
+            grid-template-columns: repeat(4, 1fr) !important;
+        }
+    }
+
+    /* Clickable Card Styling */
+    .clickable-card {
+        text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+
+    .clickable-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        height: 100%;
+    }
+
+    .stat-box label {
+        display: block;
+        color: #64748b;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 0.025em;
+    }
+
+    .stat-box .amount {
+        font-size: 1.75rem;
+        font-weight: 800;
+        display: block;
+        color: #1e293b;
+    }
+
+    /* Table Styling */
+    .table-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        margin-top: 24px;
+    }
+
+    .table-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+    .modern-table th {
+        background: #f8fafc;
+        text-align: left;
+        padding: 12px 20px;
+        font-size: 0.75rem;
+        color: #64748b;
+        text-transform: uppercase;
+    }
+
+    .modern-table td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .bg-red { background: #fee2e2; color: var(--danger); }
+    .bg-green { background: #dcfce7; color: var(--success); }
+
+    .guest-summary-card {
+        background: #ffffff;
+        border-left: 5px solid var(--primary);
+    }
+</style>
+
+<div class="dashboard-container">
+    
+    <div class="section-title">
+        <span>👥</span> Guest Summary
+    </div>
+    
+    <a href="{% url 'guest_page' %}" class="clickable-card">
+        <div class="stats-container guest-stats-grid">
+            <div class="stat-box">
+                <label>Total Families</label>
+                <span class="amount">{{ total_families }}</span>
+            </div>
+            <div class="stat-box">
+                <label>Total People</label>
+                <span class="amount">{{ total_people }}</span>
+            </div>
+            <div class="stat-box">
+                <label>Invited</label>
+                <span class="amount" style="color: var(--success);">{{ invited_people }}</span>
+            </div>
+            <div class="stat-box">
+                <label>Pending</label>
+                <span class="amount" style="color: var(--danger);">{{ pending_people }}</span>
+            </div>
+        </div>
+    </a>
+
+    <div class="section-title">
+        <span>💰</span> Budget Overview
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-box">
+            <label>Total Allocated</label>
+            <span class="amount amount-val">₹{{ total_allocated }}</span>
+        </div>
+        <div class="stat-box" style="border-top: 4px solid var(--danger);">
+            <label>Total Spent</label>
+            <span class="amount amount-val" style="color: var(--danger);">₹{{ total_spent }}</span>
+        </div>
+        <div class="stat-box" style="border-top: 4px solid var(--success);">
+            <label>Remaining Balance</label>
+            <span class="amount amount-val" style="color: var(--success);">₹{{ total_remaining }}</span>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-header">Category Breakdown</div>
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Category Name</th>
+                        <th>Allocated</th>
+                        <th>Spent</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td style="font-weight: 600;">
+                            <a href="{% url 'category_detail' category.id %}" style="text-decoration: none; color: var(--primary);">
+                                {{ category.name }}
+                            </a>
+                        </td>
+                        <td class='amount-val'>₹{{ category.allocated_amount }}</td>
+                        <td class='amount-val'>₹{{ category.total_spent }}</td>
+                        <td style="font-weight: bold; color: {% if category.remaining_amount < 0 %}var(--danger){% else %}#1e293b{% endif %};" class='amount-val'>
+                            ₹{{ category.remaining_amount }}
+                        </td>
+                        <td>
+                            {% if category.remaining_amount < 0 %}
+                                <span class="badge bg-red">Over Budget</span>
+                            {% else %}
+                                <span class="badge bg-green">On Track</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.amount-val').forEach(el => {
+        let value = el.innerText.replace('₹', '').trim();
+        if(!isNaN(value) && value !== "") {
+            el.innerText = '₹' + Number(value).toLocaleString('en-IN');
+        }
+    });
+</script>
+
+{% endblock %}
